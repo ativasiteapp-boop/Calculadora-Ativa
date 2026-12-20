@@ -2,274 +2,126 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calculadora Oficial de Ganhos Brutos — Ativa Profissionais</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora Ativa Profissionais</title>
 <style>
-  * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
-  body { margin: 0; background: #FFFFFF; color: #000000; }
-  .header { background: #7B1FA2; color: #FFFFFF; padding: 18px 20px; border-bottom: 6px solid #00E600; text-align: center; }
-  .header img { max-height: 70px; background: #FFFFFF; padding: 6px 14px; border-radius: 6px; margin-bottom: 10px; }
-  .header h1 { margin: 0; font-size: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
-  .container { max-width: 980px; margin: 20px auto; padding: 0 16px; }
-  .card { border: 3px solid #000000; margin-bottom: 20px; background: #FFFFFF; }
-  .card-title { background: #000000; color: #00E600; padding: 10px 14px; font-weight: bold; font-size: 14px; text-transform: uppercase; }
-  .card-body { padding: 16px; font-size: 13.5px; line-height: 1.5; }
-  .siglas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 10px; }
-  .sigla-box { border: 2px solid #7B1FA2; padding: 10px; background: #FFFFFF; }
-  .sigla-box strong { color: #7B1FA2; display: block; font-size: 14px; margin-bottom: 4px; }
-  .tabs { display: flex; border-bottom: 3px solid #000000; flex-wrap: wrap; }
-  .tab { flex: 1; min-width: 240px; padding: 14px 10px; text-align: center; font-weight: bold; cursor: pointer; background: #FFFFFF; color: #000000; border: none; font-size: 13.5px; border-right: 2px solid #000000; }
-  .tab:last-child { border-right: none; }
-  .tab.active { background: #7B1FA2; color: #FFFFFF; }
-  .badge-status { background: #00E600; color: #000000; padding: 12px 14px; font-weight: bold; border-left: 8px solid #7B1FA2; margin-bottom: 14px; }
-  .estrelas-box { font-size: 24px; letter-spacing: 3px; margin-bottom: 4px; }
-  .estrela-ativa { color: #7B1FA2; }
-  .estrela-inativa { color: #FFFFFF; text-shadow: 0 0 1px #000000; }
-  .aviso-trava-40 { background: #000000; color: #FFFFFF; padding: 10px 14px; border-left: 8px solid #7B1FA2; margin-bottom: 14px; font-size: 13px; }
-  .aviso-trava-40 strong { color: #00E600; }
-  .box-moeda-fixa { background: #000000; color: #FFFFFF; padding: 10px 14px; margin-bottom: 16px; border-left: 8px solid #00E600; font-size: 13px; }
-  .box-moeda-fixa strong { color: #00E600; }
-  .secao-sub { border: 2px solid #7B1FA2; padding: 12px; margin-bottom: 16px; }
-  .secao-sub h3 { margin: 0 0 8px 0; font-size: 14px; color: #7B1FA2; text-transform: uppercase; border-bottom: 2px solid #000000; padding-bottom: 6px; }
-  .nota-regra { font-size: 12px; color: #000000; background: #FFFFFF; border-left: 4px solid #00E600; padding: 6px 8px; margin-bottom: 10px; font-weight: bold; }
-  .grid-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-  label { display: block; font-weight: bold; font-size: 12px; margin-bottom: 4px; }
-  input[type="number"], input[type="range"] { width: 100%; padding: 7px; border: 2px solid #000000; font-size: 13.5px; font-weight: bold; }
-  .resumo-entradas { border: 3px solid #000000; padding: 14px; margin-top: 14px; }
-  .resumo-entradas h4 { margin: 0 0 10px 0; background: #7B1FA2; color: #FFFFFF; padding: 8px 10px; font-size: 14px; text-transform: uppercase; }
-  .linha-item { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #000000; font-size: 13px; gap: 10px; }
-  .linha-item strong { color: #7B1FA2; white-space: nowrap; }
-  .destaque-bolso { background: #000000; color: #FFFFFF; padding: 16px; border-left: 8px solid #00E600; margin-top: 16px; }
-  .destaque-bolso strong { color: #00E600; font-size: 24px; display: block; margin-top: 4px; }
-  .aviso-bruto { background: #FFFFFF; border: 2px solid #7B1FA2; padding: 10px 14px; font-size: 12px; font-weight: bold; margin-top: 14px; }
-  .footer { background: #000000; color: #FFFFFF; text-align: center; padding: 16px; font-size: 12px; border-top: 5px solid #00E600; margin-top: 24px; }
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#FFF;color:#000}
+.hd{background:#7B1FA2;color:#FFF;padding:16px;border-bottom:6px solid #00E600;text-align:center}
+.hd img{max-height:65px;background:#FFF;padding:6px 12px;border-radius:6px;margin-bottom:8px}
+.hd h1{margin:0;font-size:18px;text-transform:uppercase}
+.ct{max-width:960px;margin:16px auto;padding:0 12px}
+.cd{border:3px solid #000;margin-bottom:16px}
+.tt{background:#000;color:#00E600;padding:10px;font-weight:bold;font-size:13px;text-transform:uppercase}
+.bd{padding:14px;font-size:13px;line-height:1.4}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.sb{border:2px solid #7B1FA2;padding:8px}.sb b{color:#7B1FA2;display:block;margin-bottom:3px}
+.tb{display:flex;border-bottom:3px solid #000;flex-wrap:wrap}
+.tb button{flex:1;min-width:220px;padding:12px;font-weight:bold;cursor:pointer;background:#FFF;border:0;font-size:13px}
+.tb button.on{background:#7B1FA2;color:#FFF}
+.st{background:#00E600;padding:10px;font-weight:bold;border-left:8px solid #7B1FA2;margin-bottom:12px}
+.es{font-size:22px;letter-spacing:2px}.ea{color:#7B1FA2}.ei{color:#FFF;text-shadow:0 0 1px #000}
+.bx{background:#000;color:#FFF;padding:10px;margin-bottom:12px;border-left:8px solid #00E600;font-size:12.5px}
+.bx b{color:#00E600}
+.sc{border:2px solid #7B1FA2;padding:10px;margin-bottom:12px}
+.sc h3{margin:0 0 8px;font-size:13px;color:#7B1FA2;text-transform:uppercase;border-bottom:2px solid #000;padding-bottom:4px}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+label{display:block;font-weight:bold;font-size:11.5px;margin-bottom:3px}
+input{width:100%;padding:6px;border:2px solid #000;font-weight:bold;font-size:13px}
+.rs{border:3px solid #000;padding:12px;margin-top:12px}
+.rs h4{margin:0 0 8px;background:#7B1FA2;color:#FFF;padding:8px;font-size:13px;text-transform:uppercase}
+.ln{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #000;font-size:12.5px}
+.ln b{color:#7B1FA2}
+.bl{background:#000;color:#FFF;padding:14px;border-left:8px solid #00E600;margin-top:12px}
+.bl b{color:#00E600;font-size:22px;display:block;margin-top:4px}
+.av{border:2px solid #7B1FA2;padding:8px;font-size:11.5px;font-weight:bold;margin-top:12px}
+.ft{background:#000;color:#FFF;text-align:center;padding:14px;font-size:11.5px;border-top:5px solid #00E600}
 </style>
 </head>
 <body>
-
-<div class="header">
-  <img src="ATIVA_3_Logotipo_Completo_Cabecalhos.png" alt="Ativa Profissionais">
-  <h1>Simulador Oficial de Ganhos Brutos — EAPV (Regras Travadas do App)</h1>
+<div class="hd">
+  <img src="ATIVA_3_Logotipo_Completo_Cabecalhos.png" alt="Ativa">
+  <h1>Calculadora Oficial de Ganhos Brutos — EAPV</h1>
 </div>
-
-<div class="container">
-
-  <div class="card">
-    <div class="card-title">1. Como Funciona o Ganho do EAPV e Significado das Siglas</div>
-    <div class="card-body">
-      <p>Quando um <strong>EAPV</strong> ativa um plano diretamente (<strong>venda interpessoal</strong>) ou através de uma loja parceira (<strong>via PCPA</strong>), o sistema contabiliza automaticamente os ganhos oficiais travados do aplicativo para cada <strong>PEPS Ativado</strong> e <strong>CSSD Ativado</strong>, separando cada entrada de receita.</p>
-      <div class="siglas-grid">
-        <div class="sigla-box"><strong>EAPV</strong>Empresário Ativador - Promotor de Vendas (1 a 40 PCPAs: Parceiros - Renda Extra; 41 a 80 PCPAs: Microfranquia).</div>
-        <div class="sigla-box"><strong>PCPA</strong>Ponto Comercial - Parceiro Ativador (loja parceira credenciada com custo zero R$ 0,00).</div>
-        <div class="sigla-box"><strong>PEPS</strong>Profissional ou Empresa - Prestadores de Serviços (Planos A1: 3 moedas | A2: 5 moedas | A3: 8 moedas; sem comissão sobre licença R$ 198,90).</div>
-        <div class="sigla-box"><strong>CSSD</strong>Cliente Solicitante de Serviços Diversos (Assinaturas pagas A1 a A5 geram 15% no 1º mês e renovação anual; chamados gratuitos R$ 0,00).</div>
+<div class="ct">
+  <div class="cd">
+    <div class="tt">1. Siglas e Regras Travadas do App</div>
+    <div class="bd">
+      <div class="sg">
+        <div class="sb"><b>EAPV</b>Empresário Ativador - Promotor de Vendas (1-40: Parceiros - Renda Extra | 41-80: Microfranquia).</div>
+        <div class="sb"><b>PCPA</b>Ponto Comercial - Parceiro Ativador (loja parceira sem taxa de adesão ou mensalidade).</div>
+        <div class="sb"><b>PEPS</b>Profissional ou Empresa - Prestadores de Serviços (A1: 3 moedas | A2: 5 moedas | A3: 8 moedas).</div>
+        <div class="sb"><b>CSSD</b>Cliente Solicitante de Serviços Diversos (15% apenas nos planos pagos A1 a A5; avulso R$ 0,00).</div>
       </div>
     </div>
   </div>
-
-  <div class="card">
-    <div class="tabs">
-      <button class="tab active" id="btnRendaExtra" onclick="selecionarModalidade('RENDA_EXTRA')">1. EAPV Parceiro - Renda Extra (Trava 1 a 40 PCPAs)</button>
-      <button class="tab" id="btnFranquia" onclick="selecionarModalidade('MICROFRANQUIA')">2. EAPV Microfranquia (41 a 80 PCPAs)</button>
+  <div class="cd">
+    <div class="tb">
+      <button id="b1" class="on" onclick="md('RE')">1. EAPV Parceiro - Renda Extra (Trava 1 a 40 PCPAs)</button>
+      <button id="b2" onclick="md('MF')">2. EAPV Microfranquia (41 a 80 PCPAs)</button>
     </div>
-
-    <div class="card-body">
-      <div class="badge-status">
-        <div class="estrelas-box" id="estrelasVisuais"></div>
-        <div id="textoStatusEapv"></div>
+    <div class="bd">
+      <div class="st"><div class="es" id="ev"></div><div id="ts"></div></div>
+      <div id="tr" class="bx"><b>Trava 1 a 40 PCPAs:</b> Selecione "2. EAPV Microfranquia" acima para simular de 41 a 80 PCPAs.</div>
+      <div class="sc">
+        <h3>Passo 1 — Lojas PCPA Ativas (<span id="fx">1 a 40</span>): <span id="lp">10</span></h3>
+        <input type="range" id="qp" min="1" max="40" value="10" oninput="cc()">
       </div>
-
-      <div id="avisoTrava40" class="aviso-trava-40">
-        <strong>Trava de Modalidade Ativa (1 a 40 PCPAs):</strong> Você está simulando como <strong>Nanoempreendedor(a) — Parceiros - Renda Extra</strong>. Para simular de <strong>41 até 80 PCPAs</strong> (4 e 5 Estrelas), selecione acima a opção <strong>"2. EAPV Microfranquia (41 a 80 PCPAs)"</strong>.
-      </div>
-
-      <div class="secao-sub">
-        <h3>Passo 1 — Quantidade de Lojas PCPA Ativas na Carteira</h3>
-        <label>Lojas PCPA ativas (<span id="faixaPermitida">1 a 40</span>): <strong id="lblPcpa" style="color:#7B1FA2; font-size:16px;">10</strong> loja(s)</label>
-        <input type="range" id="qtdPcpa" min="1" max="40" value="10" oninput="calcular()">
-      </div>
-
-      <div class="box-moeda-fixa">
-        <strong>Valor Fixo da Moeda Ativa: R$ 55,00</strong> (1 moeda = R$ 55,00 | 2 moedas = R$ 110,00 | 3 moedas = R$ 165,00 | Comissão EAPV 15% = R$ 8,25/moeda).<br>
-        <span id="calculoMoedaExato"></span>
-      </div>
-
-      <div class="secao-sub">
-        <h3>Passo 2 — PEPS Ativados (Venda Interpessoal Direta do EAPV / Mês)</h3>
-        <div class="nota-regra">Regra Oficial: Na venda direta do EAPV, cada PEPS Ativado gera R$ 50,00 de bônus + 15% sobre as moedas fixas do plano (A1 = 3 moedas | A2 = 5 moedas | A3 = 8 moedas). Licença anual de R$ 198,90 não gera comissão.</div>
-        <div class="grid-inputs">
-          <div><label>PEPS Ativado A1 (3 moedas fixas = R$ 24,75 + R$ 50,00):</label><input type="number" id="dirPepsA1" value="1" min="0" oninput="calcular()"></div>
-          <div><label>PEPS Ativado A2 (5 moedas fixas = R$ 41,25 + R$ 50,00):</label><input type="number" id="dirPepsA2" value="1" min="0" oninput="calcular()"></div>
-          <div><label>PEPS Ativado A3 (8 moedas fixas = R$ 66,00 + R$ 50,00):</label><input type="number" id="dirPepsA3" value="0" min="0" oninput="calcular()"></div>
+      <div class="bx"><b>Moeda Ativa Fixa: R$ 55,00</b> (1 = R$ 55 | 2 = R$ 110 | 3 = R$ 165 | Comissão 15% = R$ 8,25). <span id="cm"></span></div>
+      <div class="sc">
+        <h3>Passo 2 — PEPS Ativados (Venda Direta EAPV: Bônus R$ 50 + 15% Moedas)</h3>
+        <div class="gr">
+          <div><label>PEPS Ativado A1 (3 moedas):</label><input type="number" id="d1" value="1" min="0" oninput="cc()"></div>
+          <div><label>PEPS Ativado A2 (5 moedas):</label><input type="number" id="d2" value="1" min="0" oninput="cc()"></div>
+          <div><label>PEPS Ativado A3 (8 moedas):</label><input type="number" id="d3" value="0" min="0" oninput="cc()"></div>
         </div>
       </div>
-
-      <div class="secao-sub">
-        <h3>Passo 3 — PEPS Ativados Via Lojas PCPA (Média Mensal Por Loja PCPA)</h3>
-        <div class="nota-regra">Regra Oficial: Quando ativado pelo totem/link do PCPA, o bônus de R$ 50,00 vai ao PCPA e o EAPV ganha 15% sobre as moedas fixas de cada plano (A1: 3 moedas | A2: 5 moedas | A3: 8 moedas) + R$ 10,00 na renovação anual.</div>
-        <div class="grid-inputs">
-          <div><label>PEPS Ativado A1 por PCPA (3 moedas = R$ 24,75/plano):</label><input type="number" id="pcpaPepsA1" value="2" min="0" oninput="calcular()"></div>
-          <div><label>PEPS Ativado A2 por PCPA (5 moedas = R$ 41,25/plano):</label><input type="number" id="pcpaPepsA2" value="1" min="0" oninput="calcular()"></div>
-          <div><label>PEPS Ativado A3 por PCPA (8 moedas = R$ 66,00/plano):</label><input type="number" id="pcpaPepsA3" value="0" min="0" oninput="calcular()"></div>
-          <div><label>Renovações anuais PEPS/mês por PCPA (R$ 10,00 fixos):</label><input type="number" id="renovPeps" value="1" min="0" oninput="calcular()"></div>
+      <div class="sc">
+        <h3>Passo 3 — PEPS Ativados Via PCPA (Média Mensal Por Loja PCPA)</h3>
+        <div class="gr">
+          <div><label>PEPS A1 por PCPA (3 moedas):</label><input type="number" id="p1" value="2" min="0" oninput="cc()"></div>
+          <div><label>PEPS A2 por PCPA (5 moedas):</label><input type="number" id="p2" value="1" min="0" oninput="cc()"></div>
+          <div><label>PEPS A3 por PCPA (8 moedas):</label><input type="number" id="p3" value="0" min="0" oninput="cc()"></div>
+          <div><label>Renovações PEPS/PCPA (R$ 10):</label><input type="number" id="rn" value="1" min="0" oninput="cc()"></div>
         </div>
       </div>
-
-      <div class="secao-sub">
-        <h3>Passo 4 — Compra Avulsa Posterior de Moedas Ativa (R$ 55,00 Fixos)</h3>
-        <div class="nota-regra">Trava Oficial do App: Saldo mínimo de 1 moeda (R$ 55,00) e limite máximo de armazenamento simultâneo de 12 moedas na carteira por ciclo (0 se não houver recarga avulsa no mês; 1 a 12 moedas permitidas por compra).</div>
-        <div class="grid-inputs">
-          <div><label>Recargas avulsas de Moedas/mês por PCPA (Trava 0 a 12 moedas):</label><input type="number" id="recargasAvulsas" value="6" min="0" max="12" oninput="travaMoedas(this); calcular();"></div>
+      <div class="sc">
+        <h3>Passo 4 — Compra Avulsa Posterior de Moedas/PCPA (Trava 0 a 12)</h3>
+        <input type="number" id="rc" value="6" min="0" max="12" oninput="if(this.value>12)this.value=12;if(this.value<0)this.value=0;cc()">
+      </div>
+      <div class="sc">
+        <h3>Passo 5 — CSSD Ativados (Assinaturas Pagas A1 a A5 Direto EAPV — 15%)</h3>
+        <div class="gr">
+          <div><label>CSSD A1 (R$ 123,45):</label><input type="number" id="c1" value="1" min="0" oninput="cc()"></div>
+          <div><label>CSSD A2 (R$ 183,45):</label><input type="number" id="c2" value="1" min="0" oninput="cc()"></div>
+          <div><label>CSSD A3 (R$ 273,70):</label><input type="number" id="c3" value="0" min="0" oninput="cc()"></div>
+          <div><label>CSSD A4 (R$ 1.678,90):</label><input type="number" id="c4" value="0" min="0" oninput="cc()"></div>
+          <div><label>CSSD A5 (R$ 1.983,43):</label><input type="number" id="c5" value="0" min="0" oninput="cc()"></div>
         </div>
       </div>
-
-      <div class="secao-sub">
-        <h3>Passo 5 — CSSD Ativados (Assinaturas Pagas A1 a A5 — Venda Direta EAPV / Mês)</h3>
-        <div class="nota-regra">Regra Oficial: Chamados gratuitos avulsos geram R$ 0,00. O EAPV ganha 15% exclusivamente sobre a 1ª mensalidade e renovação anual dos planos pagos CSSD A1 a A5 (preços oficiais travados).</div>
-        <div class="grid-inputs">
-          <div><label>CSSD Ativado A1 (R$ 123,45/mês -> 15% = R$ 18,52):</label><input type="number" id="dirCssdA1" value="1" min="0" oninput="calcular()"></div>
-          <div><label>CSSD Ativado A2 (R$ 183,45/mês -> 15% = R$ 27,52):</label><input type="number" id="dirCssdA2" value="1" min="0" oninput="calcular()"></div>
-          <div><label>CSSD Ativado A3 (R$ 273,70/mês -> 15% = R$ 41,06):</label><input type="number" id="dirCssdA3" value="0" min="0" oninput="calcular()"></div>
-          <div><label>CSSD Ativado A4 (R$ 1.678,90/mês -> 15% = R$ 251,84):</label><input type="number" id="dirCssdA4" value="0" min="0" oninput="calcular()"></div>
-          <div><label>CSSD Ativado A5 (R$ 1.983,43/mês -> 15% = R$ 297,51):</label><input type="number" id="dirCssdA5" value="0" min="0" oninput="calcular()"></div>
-        </div>
+      <div class="rs">
+        <h4>Entradas de Ganhos Brutos do EAPV / Mês</h4>
+        <div class="ln"><span>1. Bônus Adesão PEPS Direto (R$ 50):</span><b id="o1">R$ 0,00</b></div>
+        <div class="ln"><span>2. 15% Moedas Iniciais PEPS Direto:</span><b id="o2">R$ 0,00</b></div>
+        <div class="ln"><span>3. 15% Moedas Iniciais PEPS Via PCPAs:</span><b id="o3">R$ 0,00</b></div>
+        <div class="ln"><span>4. 15% Recargas Avulsas Moedas (R$ 55):</span><b id="o4">R$ 0,00</b></div>
+        <div class="ln"><span>5. Bônus Renovação Anual PEPS (R$ 10):</span><b id="o5">R$ 0,00</b></div>
+        <div class="ln"><span>6. 15% Planos Pagos CSSD Ativados (A1-A5):</span><b id="o6">R$ 0,00</b></div>
+        <div class="ln" style="border:0;font-size:14px"><b>RECEITA BRUTA TOTAL:</b><b id="ot">R$ 0,00</b></div>
       </div>
-
-      <div class="resumo-entradas">
-        <h4>Detalhamento Completo das Entradas de Ganhos Brutos do EAPV / Mês</h4>
-        <div class="linha-item"><span>1. Bônus de Adesão PEPS Ativado Direto (R$ 50,00 por PEPS direto):</span><strong id="outBonusDir">R$ 0,00</strong></div>
-        <div class="linha-item"><span>2. Comissão 15% sobre Moedas Iniciais (PEPS Ativado Direto EAPV):</span><strong id="outMoedasDir">R$ 0,00</strong></div>
-        <div class="linha-item"><span>3. Comissão 15% sobre Moedas Iniciais (PEPS Ativado Via <span id="lblLojas1">10</span> PCPAs):</span><strong id="outMoedasPcpa">R$ 0,00</strong></div>
-        <div class="linha-item"><span>4. Comissão 15% sobre Recargas Avulsas Posteriores de Moedas (R$ 55,00):</span><strong id="outRecargas">R$ 0,00</strong></div>
-        <div class="linha-item"><span>5. Bônus de Renovação Anual PEPS (R$ 10,00 por renovação):</span><strong id="outRenov">R$ 0,00</strong></div>
-        <div class="linha-item"><span>6. Comissão 15% sobre Planos Pagos CSSD Ativados (A1 a A5):</span><strong id="outCssd">R$ 0,00</strong></div>
-        <div class="linha-item" style="border-bottom:none; font-size:15px;"><span><strong>RECEITA BRUTA TOTAL GERADA NO MÊS:</strong></span><strong id="outBrutoTotal">R$ 0,00</strong></div>
+      <div class="bl">
+        <span>SALDO BRUTO LIVRE ESTIMADO NO BOLSO / MÊS:</span>
+        <b id="ob">R$ 0,00</b>
+        <small id="da"></small>
       </div>
-
-      <div class="destaque-bolso">
-        <span>SALDO BRUTO LIVRE ESTIMADO NO BOLSO DO EAPV / MÊS:</span>
-        <strong id="outBolso">R$ 0,00</strong>
-        <small id="detalheAbatimentos" style="display:block; margin-top:6px; color:#FFFFFF;"></small>
-      </div>
-
-      <div class="aviso-bruto">
-        AVISO IMPORTANTE: Todos os valores apresentados nesta calculadora representam ESTIMATIVAS BRUTAS baseadas nos preços e pacotes oficiais travados da Ativa Profissionais, sem descontar encargos bancários, tributos ou impostos individuais de cada parceiro. Chamados avulsos gratuitos de CSSD geram R$ 0,00.
-      </div>
+      <div class="av">AVISO: Estimativas brutas sem descontar impostos ou encargos individuais. Chamados gratuitos CSSD = R$ 0,00.</div>
     </div>
   </div>
-
 </div>
-
-<div class="footer">
-  <strong>Ativa Profissionais do Brasil Ltda.</strong> — CNPJ: 11.289.577/0001-81<br>
-  Avenida Paulista, 475 – Bela Vista – São Paulo/SP – CEP 01311-100 | https://ativaprofissionais.com.br
-</div>
-
+<div class="ft">Ativa Profissionais do Brasil Ltda. — CNPJ: 11.289.577/0001-81 | Avenida Paulista, 475 – São Paulo/SP</div>
 <script>
-  const MOEDA_FIXA = 55.00;
-  const PCT = 0.15;
-  let modalidadeAtual = 'RENDA_EXTRA';
-  function fmt(v) { return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
-
-  function travaMoedas(el) {
-    let v = parseInt(el.value);
-    if (isNaN(v) || v < 0) el.value = 0;
-    if (v > 12) el.value = 12;
-  }
-
-  function selecionarModalidade(mod) {
-    modalidadeAtual = mod;
-    const slider = document.getElementById('qtdPcpa');
-    document.getElementById('btnRendaExtra').classList.toggle('active', mod === 'RENDA_EXTRA');
-    document.getElementById('btnFranquia').classList.toggle('active', mod === 'MICROFRANQUIA');
-
-    if (mod === 'RENDA_EXTRA') {
-      slider.min = 1;
-      slider.max = 40;
-      if (parseInt(slider.value) > 40) slider.value = 40;
-      document.getElementById('faixaPermitida').innerText = '1 a 40';
-      document.getElementById('avisoTrava40').style.display = 'block';
-    } else {
-      slider.min = 41;
-      slider.max = 80;
-      if (parseInt(slider.value) < 41) slider.value = 41;
-      document.getElementById('faixaPermitida').innerText = '41 a 80';
-      document.getElementById('avisoTrava40').style.display = 'none';
-    }
-    calcular();
-  }
-
-  function calcular() {
-    const lojas = parseInt(document.getElementById('qtdPcpa').value);
-    document.getElementById('lblPcpa').innerText = lojas;
-    document.getElementById('lblLojas1').innerText = lojas;
-
-    const dA1 = Math.max(0, parseInt(document.getElementById('dirPepsA1').value) || 0);
-    const dA2 = Math.max(0, parseInt(document.getElementById('dirPepsA2').value) || 0);
-    const dA3 = Math.max(0, parseInt(document.getElementById('dirPepsA3').value) || 0);
-    const qtdPepsDir = dA1 + dA2 + dA3;
-    const moedasDir = (dA1 * 3) + (dA2 * 5) + (dA3 * 8);
-    const ganhoBonusDir = qtdPepsDir * 50.00;
-    const ganhoMoedasDir = moedasDir * MOEDA_FIXA * PCT;
-
-    const pA1 = Math.max(0, parseInt(document.getElementById('pcpaPepsA1').value) || 0);
-    const pA2 = Math.max(0, parseInt(document.getElementById('pcpaPepsA2').value) || 0);
-    const pA3 = Math.max(0, parseInt(document.getElementById('pcpaPepsA3').value) || 0);
-    const moedasPcpa = lojas * ((pA1 * 3) + (pA2 * 5) + (pA3 * 8));
-    const ganhoMoedasPcpa = moedasPcpa * MOEDA_FIXA * PCT;
-
-    const recQtd = Math.min(12, Math.max(0, parseInt(document.getElementById('recargasAvulsas').value) || 0));
-    const moedasRecargas = lojas * recQtd;
-    const ganhoRecargas = moedasRecargas * MOEDA_FIXA * PCT;
-
-    const renovQtd = Math.max(0, parseInt(document.getElementById('renovPeps').value) || 0);
-    const ganhoRenov = lojas * renovQtd * 10.00;
-
-    const c1 = Math.max(0, parseInt(document.getElementById('dirCssdA1').value) || 0) * 123.45;
-    const c2 = Math.max(0, parseInt(document.getElementById('dirCssdA2').value) || 0) * 183.45;
-    const c3 = Math.max(0, parseInt(document.getElementById('dirCssdA3').value) || 0) * 273.70;
-    const c4 = Math.max(0, parseInt(document.getElementById('dirCssdA4').value) || 0) * 1678.90;
-    const c5 = Math.max(0, parseInt(document.getElementById('dirCssdA5').value) || 0) * 1983.43;
-    const ganhoCssd = (c1 + c2 + c3 + c4 + c5) * PCT;
-
-    const totalMoedas = moedasDir + moedasPcpa + moedasRecargas;
-    document.getElementById('calculoMoedaExato').innerText =
-      `Total na simulação: ${totalMoedas} moeda(s) x R$ 55,00 = ${fmt(totalMoedas * MOEDA_FIXA)} brutos em moedas.`;
-
-    const brutoTotal = ganhoBonusDir + ganhoMoedasDir + ganhoMoedasPcpa + ganhoRecargas + ganhoRenov + ganhoCssd;
-
-    const estrelas = lojas >= 61 ? 5 : lojas >= 41 ? 4 : lojas >= 21 ? 3 : lojas >= 11 ? 2 : 1;
-    let htmlEstrelas = '';
-    for (let i = 1; i <= 5; i++) {
-      htmlEstrelas += `<span class="${i <= estrelas ? 'estrela-ativa' : 'estrela-inativa'}">★</span>`;
-    }
-    document.getElementById('estrelasVisuais').innerHTML = htmlEstrelas;
-
-    const ehFranquia = (modalidadeAtual === 'MICROFRANQUIA');
-    const cat = ehFranquia
-      ? 'Microfranqueado(a) — Reconhecimento Interno: Empresários Parceiros'
-      : 'Nanoempreendedor(a) — Reconhecimento Interno: Parceiros - Renda Extra';
-    document.getElementById('textoStatusEapv').innerText = `Status Atual: ${estrelas} Estrela(s) | ${cat}`;
-
-    const licencaMensal = 3800.00 / 12;
-    const franquiaMensal = ehFranquia ? 1000.00 : 0;
-    const bolsoBruto = brutoTotal - (licencaMensal + franquiaMensal);
-
-    document.getElementById('outBonusDir').innerText = fmt(ganhoBonusDir);
-    document.getElementById('outMoedasDir').innerText = fmt(ganhoMoedasDir);
-    document.getElementById('outMoedasPcpa').innerText = fmt(ganhoMoedasPcpa);
-    document.getElementById('outRecargas').innerText = fmt(ganhoRecargas);
-    document.getElementById('outRenov').innerText = fmt(ganhoRenov);
-    document.getElementById('outCssd').innerText = fmt(ganhoCssd);
-    document.getElementById('outBrutoTotal').innerText = fmt(brutoTotal);
-
-    document.getElementById('outBolso').innerText = fmt(bolsoBruto);
-    document.getElementById('detalheAbatimentos').innerText = ehFranquia
-      ? `Abatimentos considerados: Licença Anual obrigatória (${fmt(3800)}/ano = ${fmt(licencaMensal)}/mês) + Parcela Microfranquia (${fmt(1000)}/mês em 48x).`
-      : `Abatimento considerado: Licença Anual obrigatória (${fmt(3800)}/ano = ${fmt(licencaMensal)}/mês).`;
-  }
-
-  calcular();
+let m='RE';const f=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function md(x){m=x;const s=document.getElementById('qp');document.getElementById('b1').classList.toggle('on',x=='RE');document.getElementById('b2').classList.toggle('on',x=='MF');if(x=='RE'){s.min=1;s.max=40;if(+s.value>40)s.value=40;document.getElementById('fx').innerText='1 a 40';document.getElementById('tr').style.display='block';}else{s.min=41;s.max=80;if(+s.value<41)s.value=41;document.getElementById('fx').innerText='41 a 80';document.getElementById('tr').style.display='none';}cc();}
+function cc(){const l=+document.getElementById('qp').value;document.getElementById('lp').innerText=l;const g=i=>Math.max(0,+document.getElementById(i).value||0);const d1=g('d1'),d2=g('d2'),d3=g('d3'),mdr=d1*3+d2*5+d3*8,mpc=l*(g('p1')*3+g('p2')*5+g('p3')*8),mrc=l*Math.min(12,g('rc'));const o1=(d1+d2+d3)*50,o2=mdr*8.25,o3=mpc*8.25,o4=mrc*8.25,o5=l*g('rn')*10,o6=(g('c1')*123.45+g('c2')*183.45+g('c3')*273.7+g('c4')*1678.9+g('c5')*1983.43)*0.15;const ot=o1+o2+o3+o4+o5+o6,tm=mdr+mpc+mrc;document.getElementById('cm').innerText=`Total: ${tm} moeda(s) x R$ 55 = ${f(tm*55)}`;const st=l>=61?5:l>=41?4:l>=21?3:l>=11?2:1;let h='';for(let i=1;i<=5;i++)h+=`<span class="${i<=st?'ea':'ei'}">★</span>`;document.getElementById('ev').innerHTML=h;const fr=m=='MF';document.getElementById('ts').innerText=`Status: ${st} Estrela(s) | ${fr?'Microfranqueado(a) — Empresários Parceiros':'Nanoempreendedor(a) — Parceiros - Renda Extra'}`;const ab=(3800/12)+(fr?1000:0);document.getElementById('o1').innerText=f(o1);document.getElementById('o2').innerText=f(o2);document.getElementById('o3').innerText=f(o3);document.getElementById('o4').innerText=f(o4);document.getElementById('o5').innerText=f(o5);document.getElementById('o6').innerText=f(o6);document.getElementById('ot').innerText=f(ot);document.getElementById('ob').innerText=f(ot-ab);document.getElementById('da').innerText=fr?'Abate: Licença Anual (R$ 3.800/ano) + Microfranquia (R$ 1.000/mês).':'Abate: Licença Anual obrigatória (R$ 3.800/ano).';}cc();
 </script>
 </body>
 </html>
